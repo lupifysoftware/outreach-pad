@@ -274,7 +274,7 @@
 <div class="sticky-top">
   <div class="header-row">
     <div>
-      <div class="brand">Lupify Outreach</div>
+      <div class="brand">Lupify Outreach <span style="font-size:11px;color:var(--accent2);font-weight:600">v2</span></div>
       <div class="date-sub" id="date-label">იტვირთება...</div>
     </div>
     <div class="pill">გაგზავნილი: <b id="sent-count">0</b> / <span id="total-count">0</span></div>
@@ -539,7 +539,7 @@
           subject: lead.subject || "Lupify",
           body: ta.value,
         });
-        const bridgeUrl = new URL("./mail.html#" + params.toString(), window.location.href).href;
+        const bridgeUrl = "https://lupifysoftware.github.io/outreach-pad/mail.html?" + params.toString();
         copyAndOpen(ta.value, bridgeUrl, "დაკოპირდა + Mail იხსნება!", false);
       });
       actions.append(mail);
