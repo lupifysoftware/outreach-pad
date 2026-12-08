@@ -274,7 +274,7 @@
 <div class="sticky-top">
   <div class="header-row">
     <div>
-      <div class="brand">Lupify Outreach <span style="font-size:11px;color:var(--accent2);font-weight:600">v2</span></div>
+      <div class="brand">Lupify Outreach <span style="font-size:11px;color:var(--accent2);font-weight:600">v3</span></div>
       <div class="date-sub" id="date-label">იტვირთება...</div>
     </div>
     <div class="pill">გაგზავნილი: <b id="sent-count">0</b> / <span id="total-count">0</span></div>
@@ -532,7 +532,7 @@
       const mail = document.createElement("button");
       mail.type = "button";
       mail.className = "btn btn-mail" + (!lead.instagram ? " btn-full" : "");
-      mail.textContent = "📧 Email (" + lead.email + ")";
+      mail.textContent = "✉️ Gmail (" + lead.email + ")";
       mail.addEventListener("click", () => {
         const params = new URLSearchParams({
           to: lead.email,
@@ -540,7 +540,7 @@
           body: ta.value,
         });
         const bridgeUrl = "https://lupifysoftware.github.io/outreach-pad/mail.html?" + params.toString();
-        copyAndOpen(ta.value, bridgeUrl, "დაკოპირდა + Mail იხსნება!", false);
+        copyAndOpen(ta.value, bridgeUrl, "დაკოპირდა + Gmail იხსნება!", false);
       });
       actions.append(mail);
     }

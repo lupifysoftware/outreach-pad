@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="robots" content="noindex, nofollow"/>
-<title>Opening Mail · Lupify</title>
+<title>Opening Gmail · Lupify</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -42,43 +42,50 @@
     cursor: pointer;
     margin-bottom: 10px;
   }
-  .primary { background: #8b6ce8; color: #fff; }
   .gmail { background: #ea4335; color: #fff; }
+  .primary { background: #8b6ce8; color: #fff; }
   .ghost { background: #21183b; color: #f5f2ff; border: 1px solid #2e2350; }
   .hint { font-size: 12px; color: #a69cc2; margin-top: 8px; }
 </style>
 </head>
 <body>
 <div class="box">
-  <h1>📧 Mail იხსნება...</h1>
+  <h1>✉️ Gmail იხსნება...</h1>
   <div class="sub" id="info"></div>
-  <a class="btn primary" id="mailto-btn" href="#">📧 გახსნა Mail აპში</a>
-  <a class="btn gmail" id="gmail-btn" href="#" target="_blank" rel="noopener">✉️ გახსნა Gmail-ში</a>
+  <a class="btn gmail" id="gmail-app-btn" href="#">✉️ გახსნა Gmail აპში</a>
+  <a class="btn primary" id="gmail-web-btn" href="#" target="_blank" rel="noopener">🌐 Gmail (ბრაუზერში)</a>
+  <a class="btn ghost" id="mailto-btn" href="#">📧 Apple Mail</a>
   <button class="btn ghost" id="copy-btn" type="button">📋 ტექსტის დაკოპირება</button>
-  <div class="hint">თუ ავტომატურად არ გაიხსნა, დააჭირე ზედა ღილაკს.</div>
+  <div class="hint">თუ Gmail აპი თავისით არ გაიხსნა, დააჭირე წითელ ღილაკს.</div>
 </div>
 <script>
 (function () {
-  const raw = (location.hash || location.search || "").replace(/^[#?]/, "");
+  const raw = (location.search || location.hash || "").replace(/^[#?]/, "");
   const p = new URLSearchParams(raw);
   const to = p.get("to") || "";
   const subject = p.get("subject") || "Lupify";
   const body = p.get("body") || "";
+
+  const gmailAppUrl =
+    "googlegmail:///co?to=" + encodeURIComponent(to) +
+    "&subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+  const gmailWebUrl =
+    "https://mail.google.com/mail/?view=cm&fs=1" +
+    "&to=" + encodeURIComponent(to) +
+    "&su=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
 
   const mailtoUrl =
     "mailto:" + encodeURIComponent(to).replace(/%40/g, "@") +
     "?subject=" + encodeURIComponent(subject) +
     "&body=" + encodeURIComponent(body);
 
-  const gmailUrl =
-    "https://mail.google.com/mail/?view=cm&fs=1" +
-    "&to=" + encodeURIComponent(to) +
-    "&su=" + encodeURIComponent(subject) +
-    "&body=" + encodeURIComponent(body);
-
   document.getElementById("info").textContent = to + " · " + subject;
+  document.getElementById("gmail-app-btn").href = gmailAppUrl;
+  document.getElementById("gmail-web-btn").href = gmailWebUrl;
   document.getElementById("mailto-btn").href = mailtoUrl;
-  document.getElementById("gmail-btn").href = gmailUrl;
 
   document.getElementById("copy-btn").addEventListener("click", () => {
     const ta = document.createElement("textarea");
@@ -97,7 +104,7 @@
 
   if (to) {
     setTimeout(() => {
-      window.location.href = mailtoUrl;
+      window.location.href = gmailAppUrl;
     }, 80);
   }
 })();
