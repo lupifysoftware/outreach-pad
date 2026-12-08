@@ -1,0 +1,4 @@
+telegram-config.json
+.env
+*.key
+*.token

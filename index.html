@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Lupify · Outreach Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #0e0a1a;
+    --surface: #17112a;
+    --surface2: #21183b;
+    --line: #2e2350;
+    --text: #f5f2ff;
+    --muted: #a69cc2;
+    --accent: #8b6ce8;
+    --accent2: #b794f6;
+    --green: #16c784;
+    --wa: #25d366;
+    --ig: #e1306c;
+    --rd: #ff4500;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+    line-height: 1.45;
+  }
+  .sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(14, 10, 26, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 14px 10px;
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .brand {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .date-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .pill {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill b { color: var(--green); }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 8px 13px;
+    border-radius: 11px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab.is-on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .filters {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 10px 14px 0;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .fbtn {
+    flex: 0 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .fbtn.is-on {
+    background: var(--surface2);
+    border-color: var(--accent2);
+    color: #fff;
+  }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 12px 14px calc(32px + env(safe-area-inset-bottom));
+  }
+  .grid {
+    display: grid;
+    gap: 14px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 15px;
+    transition: opacity .2s, border-color .2s;
+  }
+  .card.is-sent {
+    opacity: .52;
+    border-color: rgba(22, 199, 132, 0.4);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .title {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface2);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface2);
+    color: #d8ccff;
+    font-weight: 600;
+  }
+  .note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    word-break: break-word;
+  }
+  .note a {
+    color: var(--accent2);
+    text-decoration: none;
+  }
+  textarea {
+    width: 100%;
+    min-height: 122px;
+    background: #0c0817;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--text);
+    font: inherit;
+    font-size: 13.5px;
+    padding: 10px 11px;
+    resize: vertical;
+    line-height: 1.45;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    text-align: center;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-full { grid-column: 1 / -1; }
+  .btn-wa { background: var(--wa); color: #062111; }
+  .btn-mail { background: var(--accent); color: #fff; }
+  .btn-ig { background: var(--ig); color: #fff; }
+  .btn-rd { background: var(--rd); color: #fff; }
+  .btn-copy { background: var(--surface2); border-color: var(--line); color: var(--text); }
+  .btn-sent { background: transparent; border-color: var(--line); color: var(--muted); }
+  .card.is-sent .btn-sent {
+    background: rgba(22, 199, 132, 0.16);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .empty {
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(10px);
+    background: var(--green);
+    color: #052213;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s, transform .18s;
+    z-index: 99;
+    white-space: nowrap;
+  }
+  .toast.is-show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="sticky-top">
+  <div class="header-row">
+    <div>
+      <div class="brand">Lupify Outreach</div>
+      <div class="date-sub" id="date-label">იტვირთება...</div>
+    </div>
+    <div class="pill">გაგზავნილი: <b id="sent-count">0</b> / <span id="total-count">0</span></div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab is-on" data-tab="today">🚀 დღის ლიდები</button>
+    <button class="tab" data-tab="reddit">🔥 Reddit</button>
+    <button class="tab" data-tab="dubai">🇦🇪 დუბაი WA</button>
+    <button class="tab" data-tab="kz">🇰🇿 ყაზახეთი WA</button>
+    <button class="tab" data-tab="ge">🇬🇪 საქართველო WA</button>
+  </div>
+</div>
+
+<div class="filters" id="filters"></div>
+
+<main>
+  <div class="grid" id="list"></div>
+</main>
+
+<div class="toast" id="toast">დაკოპირდა!</div>
+
+<script>
+(function () {
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (tg) {
+    try {
+      tg.ready();
+      tg.expand();
+      if (tg.setHeaderColor) tg.setHeaderColor("#0e0a1a");
+      if (tg.setBackgroundColor) tg.setBackgroundColor("#0e0a1a");
+    } catch (e) {}
+  }
+
+  const STORAGE_KEY = "lupify_outreach_sent_v2";
+  const sent = new Set();
+
+  function loadLocalSent() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(raw)) raw.forEach((id) => sent.add(id));
+    } catch (e) {}
+  }
+  loadLocalSent();
+
+  function persistSent() {
+    const arr = Array.from(sent);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (e) {}
+    if (tg && tg.CloudStorage) {
+      try {
+        const json = JSON.stringify(arr.slice(-150));
+        if (json.length < 4000) tg.CloudStorage.setItem(STORAGE_KEY, json);
+      } catch (e) {}
+    }
+  }
+
+  if (tg && tg.CloudStorage) {
+    try {
+      tg.CloudStorage.getItem(STORAGE_KEY, (err, val) => {
+        if (!err && val) {
+          try {
+            const arr = JSON.parse(val);
+            if (Array.isArray(arr)) {
+              arr.forEach((id) => sent.add(id));
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(sent))); } catch (e) {}
+              render();
+            }
+          } catch (e) {}
+        }
+      });
+    } catch (e) {}
+  }
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("is-show"), 2100);
+  }
+
+  function haptic(type) {
+    try {
+      if (!tg || !tg.HapticFeedback) return;
+      if (type === "success") tg.HapticFeedback.notificationOccurred("success");
+      else tg.HapticFeedback.impactOccurred("light");
+    } catch (e) {}
+  }
+
+  // Synchronous iOS-safe copy (works inside Telegram WKWebView tap handlers)
+  function copyTextSync(text) {
+    let ok = false;
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      ta.style.fontSize = "16px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) {}
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    return ok;
+  }
+
+  function openExternal(url) {
+    if (tg && typeof tg.openLink === "function" && /^https?:\/\//i.test(url)) {
+      tg.openLink(url);
+    } else {
+      window.open(url, "_blank", "noopener");
+    }
+  }
+
+  function copyAndOpen(text, url, toastMsg, isMailto) {
+    copyTextSync(text);
+    haptic("success");
+    showToast(toastMsg || "დაკოპირდა — იხსნება...");
+    setTimeout(() => {
+      if (isMailto) {
+        window.location.href = url;
+      } else {
+        openExternal(url);
+      }
+    }, 120);
+  }
+
+  let todayData = { date: "-", leads: [], threads: [] };
+  let waQueues = { dubai: [], kz: [], ge: [] };
+  let activeTab = "today";
+  let activeFilter = "todo";
+
+  function getActiveList() {
+    if (activeTab === "today") return todayData.leads || [];
+    if (activeTab === "reddit") return todayData.threads || [];
+    return waQueues[activeTab] || [];
+  }
+
+  function updateHeader() {
+    const items = getActiveList();
+    const done = items.filter((x) => sent.has(x.id)).length;
+    document.getElementById("sent-count").textContent = String(done);
+    document.getElementById("total-count").textContent = String(items.length);
+    document.getElementById("date-label").textContent =
+      "თარიღი: " + (todayData.date || "-") + " · 1 შეხებით დაკოპირება + გახსნა";
+  }
+
+  function renderFilters() {
+    const host = document.getElementById("filters");
+    host.textContent = "";
+    let opts = [];
+    if (activeTab === "today") {
+      opts = [
+        { k: "todo", label: "გასაგზავნი" },
+        { k: "all", label: "ყველა" },
+        { k: "WA", label: "💬 WhatsApp" },
+        { k: "EN", label: "EN" },
+        { k: "RU", label: "RU" },
+      ];
+    } else {
+      opts = [
+        { k: "todo", label: "გასაგზავნი" },
+        { k: "all", label: "ყველა" },
+      ];
+    }
+    if (!opts.some((o) => o.k === activeFilter)) activeFilter = "todo";
+    opts.forEach((o) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "fbtn" + (activeFilter === o.k ? " is-on" : "");
+      b.textContent = o.label;
+      b.addEventListener("click", () => {
+        haptic("light");
+        activeFilter = o.k;
+        render();
+      });
+      host.append(b);
+    });
+  }
+
+  function toggleSent(id) {
+    haptic("light");
+    if (sent.has(id)) sent.delete(id);
+    else sent.add(id);
+    persistSent();
+    render();
+  }
+
+  function renderLeadCard(lead, idx, total) {
+    const isSent = sent.has(lead.id);
+    const card = document.createElement("div");
+    card.className = "card" + (isSent ? " is-sent" : "");
+
+    const head = document.createElement("div");
+    head.className = "card-head";
+    const title = document.createElement("div");
+    title.className = "title";
+    title.textContent = lead.name;
+    const num = document.createElement("div");
+    num.className = "num";
+    num.textContent = idx + " / " + total;
+    head.append(title, num);
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    [lead.lang, lead.vertical, lead.location].filter(Boolean).forEach((t) => {
+      const s = document.createElement("span");
+      s.className = "tag";
+      s.textContent = t;
+      meta.append(s);
+    });
+
+    const note = document.createElement("div");
+    note.className = "note";
+    note.textContent = lead.note || "";
+    if (lead.website) {
+      if (lead.note) note.append(" · ");
+      const a = document.createElement("a");
+      a.href = lead.website;
+      a.textContent = lead.website.replace(/^https?:\/\//, "");
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        openExternal(lead.website);
+      });
+      note.append(a);
+    }
+
+    const ta = document.createElement("textarea");
+    ta.value = lead.message || "";
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const digits = String(lead.whatsapp || "").replace(/[^0-9]/g, "");
+    if (digits) {
+      const wa = document.createElement("button");
+      wa.type = "button";
+      wa.className = "btn btn-wa btn-full";
+      wa.textContent = "💬 WhatsApp (კოპირება + გახსნა)";
+      wa.addEventListener("click", () => {
+        const url = "https://wa.me/" + digits + "?text=" + encodeURIComponent(ta.value);
+        copyAndOpen(ta.value, url, "დაკოპირდა + WhatsApp იხსნება!", false);
+      });
+      actions.append(wa);
+    }
+
+    if (lead.email) {
+      const mail = document.createElement("button");
+      mail.type = "button";
+      mail.className = "btn btn-mail" + (!lead.instagram ? " btn-full" : "");
+      mail.textContent = "📧 Email (" + lead.email + ")";
+      mail.addEventListener("click", () => {
+        const url =
+          "mailto:" + lead.email +
+          "?subject=" + encodeURIComponent(lead.subject || "Lupify") +
+          "&body=" + encodeURIComponent(ta.value);
+        copyAndOpen(ta.value, url, "დაკოპირდა + Mail იხსნება!", true);
+      });
+      actions.append(mail);
+    }
+
+    if (lead.instagram) {
+      const handle = String(lead.instagram).replace(/^@/, "");
+      const ig = document.createElement("button");
+      ig.type = "button";
+      ig.className = "btn btn-ig" + (!lead.email ? " btn-full" : "");
+      ig.textContent = "📸 IG @" + handle;
+      ig.addEventListener("click", () => {
+        const url = "https://www.instagram.com/" + handle + "/";
+        copyAndOpen(ta.value, url, "დაკოპირდა — IG-ში ჩასვი Paste!", false);
+      });
+      actions.append(ig);
+    }
+
+    const cp = document.createElement("button");
+    cp.type = "button";
+    cp.className = "btn btn-copy";
+    cp.textContent = "📋 დაკოპირება";
+    cp.addEventListener("click", () => {
+      copyTextSync(ta.value);
+      haptic("success");
+      showToast("ტექსტი დაკოპირდა!");
+    });
+    actions.append(cp);
+
+    const done = document.createElement("button");
+    done.type = "button";
+    done.className = "btn btn-sent";
+    done.textContent = isSent ? "✓ გაგზავნილია" : "მონიშნე ✓";
+    done.addEventListener("click", () => toggleSent(lead.id));
+    actions.append(done);
+
+    card.append(head, meta, note, ta, actions);
+    return card;
+  }
+
+  function renderRedditCard(th, idx, total) {
+    const isSent = sent.has(th.id);
+    const card = document.createElement("div");
+    card.className = "card" + (isSent ? " is-sent" : "");
+
+    const head = document.createElement("div");
+    head.className = "card-head";
+    const title = document.createElement("div");
+    title.className = "title";
+    title.textContent = th.title;
+    const num = document.createElement("div");
+    num.className = "num";
+    num.textContent = idx + " / " + total;
+    head.append(title, num);
+
+    const note = document.createElement("div");
+    note.className = "note";
+    note.textContent = th.note || "";
+
+    const ta = document.createElement("textarea");
+    ta.value = th.reply || "";
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const rd = document.createElement("button");
+    rd.type = "button";
+    rd.className = "btn btn-rd btn-full";
+    rd.textContent = "🔴 Copy Reply & Open Reddit";
+    rd.addEventListener("click", () => {
+      copyAndOpen(ta.value, th.url, "პასუხი დაკოპირდა — Reddit-ში ჩასვი Paste!", false);
+    });
+    actions.append(rd);
+
+    const cp = document.createElement("button");
+    cp.type = "button";
+    cp.className = "btn btn-copy";
+    cp.textContent = "📋 დაკოპირება";
+    cp.addEventListener("click", () => {
+      copyTextSync(ta.value);
+      haptic("success");
+      showToast("პასუხი დაკოპირდა!");
+    });
+    actions.append(cp);
+
+    const done = document.createElement("button");
+    done.type = "button";
+    done.className = "btn btn-sent";
+    done.textContent = isSent ? "✓ დაპოსტილია" : "მონიშნე ✓";
+    done.addEventListener("click", () => toggleSent(th.id));
+    actions.append(done);
+
+    card.append(head, note, ta, actions);
+    return card;
+  }
+
+  function render() {
+    updateHeader();
+    renderFilters();
+    const host = document.getElementById("list");
+    host.textContent = "";
+
+    const raw = getActiveList();
+    const filtered = raw.filter((item) => {
+      if (activeFilter === "todo" && sent.has(item.id)) return false;
+      if (activeTab === "today") {
+        if (activeFilter === "EN" && item.lang !== "EN") return false;
+        if (activeFilter === "RU" && item.lang !== "RU") return false;
+        if (activeFilter === "WA" && !String(item.whatsapp || "").replace(/[^0-9]/g, "")) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "ყველა მონიშნულია გაგზავნილად 🎉 (ნახე „ყველა“ ფილტრით)";
+      host.append(empty);
+      return;
+    }
+
+    const total = filtered.length;
+    filtered.forEach((item, idx) => {
+      if (activeTab === "reddit") {
+        host.append(renderRedditCard(item, idx + 1, total));
+      } else {
+        host.append(renderLeadCard(item, idx + 1, total));
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      haptic("light");
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("is-on", b === btn));
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  async function boot() {
+    const bust = "?v=" + Date.now();
+    try {
+      const [tRes, qRes] = await Promise.all([
+        fetch("./data/today-data.json" + bust, { cache: "no-store" }),
+        fetch("./data/wa-queues.json" + bust, { cache: "no-store" }).catch(() => null),
+      ]);
+      if (tRes && tRes.ok) todayData = await tRes.json();
+      if (qRes && qRes.ok) waQueues = await qRes.json();
+    } catch (e) {
+      document.getElementById("date-label").textContent = "მონაცემების ჩატვირთვის შეცდომა";
+    }
+    render();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

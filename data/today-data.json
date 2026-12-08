@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-08",
+  "leads": [
+    {
+      "id": "modcare-dubai",
+      "name": "Modcare",
+      "location": "Dubai, UAE",
+      "lang": "EN",
+      "vertical": "Detailing / PPF",
+      "note": "Bespoke PPF, vinyl wrap & ceramic coating studio in Al Quoz Industrial Area 2.",
+      "email": "hello@modcare.ae",
+      "whatsapp": "971521279834",
+      "instagram": "",
+      "website": "https://modcare.ae",
+      "subject": "Free printable vehicle intake form for Modcare",
+      "message": "Hi Modcare team! Saw your bespoke PPF, wrap, and ceramic coating work in Al Quoz — really clean finish.\n\nFor quick drop-off inspections, we built a free browser-based Vehicle Intake Form where you tap scratches or dents on a car diagram and save a 1-page PDF with zero sign-up: https://lupify.io/en/tools/vehicle-intake-form\n\nIf you ever want digital intake photos, client signatures, warranty logs, and bay scheduling in one place, Lupify (lupify.io) includes a 14-day free trial with no card, unlimited staff accounts, and free help importing your price list."
+    },
+    {
+      "id": "prestige-ppf-london",
+      "name": "Prestige PPF",
+      "location": "London, UK",
+      "lang": "EN",
+      "vertical": "Detailing / PPF",
+      "note": "PPF, wrapping & ceramic coating specialist serving Central & West London.",
+      "email": "info@prestigeppf.co.uk",
+      "whatsapp": "",
+      "instagram": "",
+      "website": "https://prestigeppf.co.uk",
+      "subject": "Free vehicle damage inspection sheet for Prestige PPF",
+      "message": "Hi Prestige PPF team! Great PPF and wrap installs across Central & West London.\n\nSharing a free browser tool we built for PPF and detailing studios — tap any pre-existing marks on a vehicle diagram and print or save a clean 1-page intake PDF in seconds (no sign-up needed): https://lupify.io/en/tools/vehicle-intake-form\n\nWe also built the full shop platform behind it (lupify.io) for drop-off photos, signatures, bay-capacity booking, and detailer commission payouts — 14 days free with no card ($49/mo or $39/mo yearly, unlimited users)."
+    },
+    {
+      "id": "precision-detailing-london",
+      "name": "Precision Detailing London",
+      "location": "London, UK",
+      "lang": "EN",
+      "vertical": "Detailing / PPF",
+      "note": "GYEON-certified PPF, paint correction & ceramic studio in Feltham, Greater London.",
+      "email": "hello@precisiondetailinglondon.co.uk",
+      "whatsapp": "",
+      "instagram": "",
+      "website": "https://precisiondetailinglondon.co.uk",
+      "subject": "Free drop-off inspection PDF tool for Precision Detailing London",
+      "message": "Hi Precision Detailing London team! Came across your GYEON-certified PPF and paint correction work in Feltham — super tidy studio.\n\nIf your team ever wants a fast printable checklist at drop-off, we made a free Vehicle Intake Form where you tap scratches or chips on a car diagram and export a clean PDF with no sign-up: https://lupify.io/en/tools/vehicle-intake-form\n\nWhenever you want the full digital workflow — job cards, drop-off photos & signatures, warranties, and automated payouts — Lupify (lupify.io) offers a 14-day free trial with no card and free price-list setup."
+    },
+    {
+      "id": "th-detailing-birmingham",
+      "name": "TH Detailing",
+      "location": "Birmingham / Stourbridge, UK",
+      "lang": "EN",
+      "vertical": "Detailing / PPF",
+      "note": "Self-healing PPF, new car protection & ceramic studio serving Birmingham & West Midlands.",
+      "email": "hello@thdetailing.co.uk",
+      "whatsapp": "",
+      "instagram": "",
+      "website": "https://thdetailing.co.uk",
+      "subject": "Free vehicle intake sheet for TH Detailing",
+      "message": "Hi TH Detailing team! Saw your self-healing PPF and new-car protection packages around Birmingham and Stourbridge.\n\nWe built a free browser-based Vehicle Intake & Damage Sheet where you mark pre-existing scuffs on a car diagram and save a 1-page PDF in seconds (completely free, no account needed): https://lupify.io/en/tools/vehicle-intake-form\n\nIf you're ever looking to move online booking, drop-off photos, and staff tracking into one simple screen, Lupify (lupify.io) has a 14-day free trial with no card and unlimited team logins."
+    },
+    {
+      "id": "the-laundry-press-dubai",
+      "name": "The Laundry Press",
+      "location": "Dubai, UAE",
+      "lang": "EN",
+      "vertical": "Dry Cleaning & Laundry",
+      "note": "Luxury garment care (abayas, suits, silk) & doorstep pickup across Dubai.",
+      "email": "info@thelaundrypress.com",
+      "whatsapp": "971521152207",
+      "instagram": "",
+      "website": "https://thelaundrypress.com",
+      "subject": "Free claim ticket & receipt tool for The Laundry Press",
+      "message": "Hi The Laundry Press team! Saw your luxury garment care and pickup service in Dubai.\n\nWe built a free browser-based Claim Ticket & Receipt Generator for dry cleaners — add items, tag numbers, express surcharges, and \"no guarantee\" notes for delicate fabrics, then print an 80 mm thermal receipt or A5 slip with no sign-up: https://lupify.io/en/care/tools/claim-ticket\n\nWe also built Lupify Care (lupify.io/en/care) for cyclic tag tracking, stain notes, B2B monthly invoicing, and ready-for-pickup SMS — 14 days free with no card, and I'm happy to help load your price list."
+    },
+    {
+      "id": "vamp-sneaker-london",
+      "name": "Vamp Sneaker Cleaning",
+      "location": "London, UK",
+      "lang": "EN",
+      "vertical": "Sneaker Care",
+      "note": "London premium trainer cleaning & restoration service with collection across London.",
+      "email": "vampsneakercleaning@gmail.com",
+      "whatsapp": "447418626438",
+      "instagram": "vampsneakercleaning",
+      "website": "https://vampsneakercleaning.com",
+      "subject": "Free printable claim ticket generator for Vamp Sneaker Cleaning",
+      "message": "Hey Vamp Sneaker Cleaning team! Love the trainer restoration work you're doing across London.\n\nSharing a free browser tool we made for sneaker care and dry cleaning shops — enter pairs, tag number, ready date, and \"no guarantee\" notes, then print an 80 mm receipt or A5 claim ticket (zero sign-up): https://lupify.io/en/care/tools/claim-ticket\n\nIf you ever want full digital tracking with drop-off photos, cyclic tags, operator screens, and automatic pickup SMS, Lupify Care (lupify.io/en/care) is free to try for 14 days with no card needed."
+    },
+    {
+      "id": "bas-detailing-astana",
+      "name": "BAS Detailing",
+      "location": "Астана, Казахстан",
+      "lang": "RU",
+      "vertical": "Detailing / PPF",
+      "note": "Студия премиального детейлинга, оклейки PPF и керамики в Астане.",
+      "email": "basdetailing@mail.ru",
+      "whatsapp": "77017060007",
+      "instagram": "",
+      "website": "https://basauto.kz",
+      "subject": "Бесплатный акт приема-передачи авто для BAS Detailing",
+      "message": "Здравствуйте! Посмотрел работы BAS Detailing в Астане по PPF-защите и керамике — отличный уровень.\n\nСделали бесплатный инструмент в браузере: отмечаете царапины и сколы на схеме авто и сразу печатаете или сохраняете чистый PDF акт приема-передачи (без регистрации): https://lupify.io/ru/tools/vehicle-intake-form\n\nА если захотите вести заказ-наряды, фото при приемке, гарантии, кассу и расчет зарплаты мастеров в одной программе — в Lupify (lupify.io/ru/detailing) 14 дней бесплатно без карты и без лимита сотрудников, поможем загрузить ваш прайс."
+    },
+    {
+      "id": "pro-service-baku",
+      "name": "PRO SERVICE",
+      "location": "Баку, Азербайджан",
+      "lang": "RU",
+      "vertical": "Detailing / PPF",
+      "note": "Детейлинг-центр экспертного уровня в Баку: PPF, керамика, глубокая химчистка салона.",
+      "email": "info@pro-group.az",
+      "whatsapp": "994552186735",
+      "instagram": "",
+      "website": "https://pro-group.az",
+      "subject": "Бесплатный бланк акта осмотра авто для PRO SERVICE",
+      "message": "Здравствуйте! Отличные проекты у PRO SERVICE в Баку по PPF-защите, керамике и детейлингу.\n\nДелюсь бесплатным инструментом в браузере — можно за пару кликов отметить повреждения на схеме автомобиля и распечатать или сохранить PDF акт приемки без регистрации: https://lupify.io/ru/tools/vehicle-intake-form\n\nЕсли решите перенести приемку, фото и подпись клиента, запись по постам и учет выплат мастерам в одну систему — у Lupify (lupify.io/ru/detailing) есть 14 дней бесплатно без привязки карты, поможем перенести прайс."
+    },
+    {
+      "id": "profi-clean-almaty",
+      "name": "Profi-Clean",
+      "location": "Алматы, Казахстан",
+      "lang": "RU",
+      "vertical": "Химчистка обуви",
+      "note": "Химчистка и бережный уход за обувью в Алматы с курьерским забором.",
+      "email": "hello@profi-clean.kz",
+      "whatsapp": "77019303335",
+      "instagram": "",
+      "website": "https://profi-clean.kz",
+      "subject": "Бесплатный генератор квитанций для Profi-Clean",
+      "message": "Здравствуйте! Посмотрел сервис Profi-Clean в Алматы — отличный подход к бережной чистке обуви и курьерскому забору.\n\nСделали бесплатный генератор квитанций в браузере: номер бирки, список позиций, доплата за срочность и пометка «без гарантии» — печать на чек 80 мм или бланк А5 без регистрации: https://lupify.io/ru/care/tools/claim-ticket\n\nА в полной системе Lupify (lupify.io/ru/care) есть циклические номера бирок, фото дефектов при приемке, экран мастеров и автоматические SMS о готовности — 14 дней бесплатно без карты, поможем внести ваш прайс."
+    },
+    {
+      "id": "himpanda-almaty",
+      "name": "Himpanda (Панда)",
+      "location": "Алматы, Казахстан",
+      "lang": "RU",
+      "vertical": "Химчистка одежды и кожи",
+      "note": "Химчистка и покраска одежды и кожаных изделий в Алматы с оценкой по фото в WhatsApp.",
+      "email": "",
+      "whatsapp": "77012010989",
+      "instagram": "",
+      "website": "https://himpanda.kz",
+      "subject": "Бесплатный генератор квитанций для химчистки Панда",
+      "message": "Здравствуйте! Посмотрел химчистку «Панда» в Алматы — классная специализация на сложной чистке и покраске одежды и кожи.\n\nДелюсь бесплатным генератором квитанций прямо в браузере: добавляете позиции, номер бирки, срок готовности и отметку «без гарантии» — сразу печатается чек 80 мм или бланк А5 без регистрации: https://lupify.io/ru/care/tools/claim-ticket\n\nЕсли захотите автоматизировать циклические бирки, фото до/после, контроль цеха и SMS о готовности заказа — в Lupify (lupify.io/ru/care) 14 дней бесплатно без карты ($49/мес или $39/мес за год, без лимита пользователей)."
+    }
+  ],
+  "threads": [
+    {
+      "id": "reddit-crm-1y3xktg",
+      "title": "r/CRM — Solo mobile detailers, what are you actually using?",
+      "url": "https://www.reddit.com/r/CRM/comments/1y3xktg/solo_mobile_detailers_what_are_you_actually_using/",
+      "note": "Solo mobile detailers comparing lightweight booking/CRM setups without bloated monthly tools.",
+      "reply": "Most solo detailers I talk to hit the same wall: generic field-service tools feel bloated and charge extra as soon as you add a helper, while juggling Google Calendar + Notes + text threads gets messy once bookings pick up.\n\nTwo simple habits help right away: (1) use a quick pre-work damage checklist with drop-off photos so there's never a dispute over pre-existing scratches (if you just want a free printable/PDF diagram with zero sign-up, there's one at lupify.io/en/tools/vehicle-intake-form), and (2) keep vehicle-size pricing, job cards, and client history in one browser screen. If you want to test a lightweight detailing platform built around that flow, Lupify (lupify.io) has a 14-day free trial with no card and unlimited users on a flat plan."
+    },
+    {
+      "id": "reddit-whichcrm-1rgaxky",
+      "title": "r/WhichCRM — Best CRM for mobile detailing businesses?",
+      "url": "https://www.reddit.com/r/WhichCRM/comments/1rgaxky/best_crm_for_mobile_detailing_businesses/",
+      "note": "Detailing business owner asking for the best CRM tailored to mobile detailing workflows.",
+      "reply": "Whatever you shortlist, look for three detailing-specific things generic CRMs usually miss: vehicle-size pricing tiers (sedan vs. SUV vs. truck) with easy add-ons, digital walk-around intake photos & client signatures before you touch the paint, and automatic commission/payout tracking once you bring on a second tech.\n\nIf you want something lightweight that runs in any phone or tablet browser without per-user fees, take a look at Lupify (lupify.io) — 14-day free trial with no card required, and they even have a free no-signup vehicle damage intake PDF tool at lupify.io/en/tools/vehicle-intake-form you can use right away."
+    },
+    {
+      "id": "reddit-detailing-1p9sp0f",
+      "title": "r/Detailing — What app or system do other detailers use for booking & intake?",
+      "url": "https://www.reddit.com/r/Detailing/comments/1p9sp0f/what_app_or_system_do_other_detailers_use_for/",
+      "note": "Detailers discussing apps/systems for online booking, add-ons, vehicle sizes, and intake checklists.",
+      "reply": "The biggest upgrade for most shops isn't a complicated enterprise suite — it's getting online booking (with vehicle size + add-ons), pre-work damage notes/photos, and job cards into one place so you aren't bouncing between texts, calendars, and paper forms.\n\nIf you want a quick drop-off inspection sheet right now without creating an account, there's a free browser-based tap-to-mark vehicle intake PDF tool at lupify.io/en/tools/vehicle-intake-form. And if you're comparing full shop systems that stay simple on phones/tablets with unlimited staff logins, Lupify (lupify.io) offers a 14-day free trial with no card needed."
+    },
+    {
+      "id": "reddit-drycleaning-1tkuuoo",
+      "title": "r/drycleaning — Best dry cleaning software / POS system?",
+      "url": "https://www.reddit.com/r/drycleaning/comments/1tkuuoo/best_dry_cleaning_software_pos_system/",
+      "note": "Dry cleaning shop owner asking for recommendations on a modern dry cleaning POS/software.",
+      "reply": "Generic retail POS systems almost always break down for dry cleaning because they don't handle piece counts, cyclic tag numbers, stain/\"no guarantee\" notes on delicate fabrics, partial pickups, or automatic ready-for-pickup SMS. Before locking into proprietary hardware, check whether a browser-based POS can run on your existing tablets and standard 80 mm thermal printers.\n\nIf you want to test a standalone counter slip first, there's a free no-signup claim ticket & 80 mm receipt generator at lupify.io/en/care/tools/claim-ticket. For full shop tracking (cyclic tags, intake photos, operator screens, monthly B2B invoicing, and pickup SMS), Lupify Care (lupify.io/en/care) runs in any browser with a 14-day free trial and no card required."
+    }
+  ]
+}
