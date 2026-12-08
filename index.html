@@ -534,11 +534,13 @@
       mail.className = "btn btn-mail" + (!lead.instagram ? " btn-full" : "");
       mail.textContent = "📧 Email (" + lead.email + ")";
       mail.addEventListener("click", () => {
-        const url =
-          "mailto:" + lead.email +
-          "?subject=" + encodeURIComponent(lead.subject || "Lupify") +
-          "&body=" + encodeURIComponent(ta.value);
-        copyAndOpen(ta.value, url, "დაკოპირდა + Mail იხსნება!", true);
+        const params = new URLSearchParams({
+          to: lead.email,
+          subject: lead.subject || "Lupify",
+          body: ta.value,
+        });
+        const bridgeUrl = new URL("./mail.html#" + params.toString(), window.location.href).href;
+        copyAndOpen(ta.value, bridgeUrl, "დაკოპირდა + Mail იხსნება!", false);
       });
       actions.append(mail);
     }

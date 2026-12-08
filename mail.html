@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Opening Mail · Lupify</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #0e0a1a;
+    color: #f5f2ff;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  }
+  .box {
+    width: 100%;
+    max-width: 440px;
+    background: #17112a;
+    border: 1px solid #2e2350;
+    border-radius: 18px;
+    padding: 22px 18px;
+    text-align: center;
+  }
+  h1 { margin: 0 0 6px; font-size: 19px; }
+  .sub { color: #a69cc2; font-size: 13px; margin-bottom: 18px; word-break: break-all; }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  .primary { background: #8b6ce8; color: #fff; }
+  .gmail { background: #ea4335; color: #fff; }
+  .ghost { background: #21183b; color: #f5f2ff; border: 1px solid #2e2350; }
+  .hint { font-size: 12px; color: #a69cc2; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>📧 Mail იხსნება...</h1>
+  <div class="sub" id="info"></div>
+  <a class="btn primary" id="mailto-btn" href="#">📧 გახსნა Mail აპში</a>
+  <a class="btn gmail" id="gmail-btn" href="#" target="_blank" rel="noopener">✉️ გახსნა Gmail-ში</a>
+  <button class="btn ghost" id="copy-btn" type="button">📋 ტექსტის დაკოპირება</button>
+  <div class="hint">თუ ავტომატურად არ გაიხსნა, დააჭირე ზედა ღილაკს.</div>
+</div>
+<script>
+(function () {
+  const raw = (location.hash || location.search || "").replace(/^[#?]/, "");
+  const p = new URLSearchParams(raw);
+  const to = p.get("to") || "";
+  const subject = p.get("subject") || "Lupify";
+  const body = p.get("body") || "";
+
+  const mailtoUrl =
+    "mailto:" + encodeURIComponent(to).replace(/%40/g, "@") +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+  const gmailUrl =
+    "https://mail.google.com/mail/?view=cm&fs=1" +
+    "&to=" + encodeURIComponent(to) +
+    "&su=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+  document.getElementById("info").textContent = to + " · " + subject;
+  document.getElementById("mailto-btn").href = mailtoUrl;
+  document.getElementById("gmail-btn").href = gmailUrl;
+
+  document.getElementById("copy-btn").addEventListener("click", () => {
+    const ta = document.createElement("textarea");
+    ta.value = body;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, body.length);
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    if (navigator.clipboard) navigator.clipboard.writeText(body).catch(() => {});
+    document.getElementById("copy-btn").textContent = "✓ დაკოპირდა!";
+  });
+
+  if (to) {
+    setTimeout(() => {
+      window.location.href = mailtoUrl;
+    }, 80);
+  }
+})();
+</script>
+</body>
+</html>
