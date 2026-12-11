@@ -93,12 +93,17 @@
     color: #fff;
   }
 
+  .filters-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px 14px 0;
+  }
   .filters {
     display: flex;
     gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
-    padding: 10px 14px 0;
   }
   .filters::-webkit-scrollbar { display: none; }
   .fbtn {
@@ -112,10 +117,21 @@
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
   }
   .fbtn.is-on {
     background: var(--surface2);
     border-color: var(--accent2);
+    color: #fff;
+  }
+  .fbtn.fbtn-ig.is-on {
+    background: rgba(225, 48, 108, 0.22);
+    border-color: var(--ig);
+    color: #fff;
+  }
+  .fbtn.fbtn-wa.is-on {
+    background: rgba(37, 211, 102, 0.2);
+    border-color: var(--wa);
     color: #fff;
   }
 
@@ -274,7 +290,7 @@
 <div class="sticky-top">
   <div class="header-row">
     <div>
-      <div class="brand">Lupify Outreach <span style="font-size:11px;color:var(--accent2);font-weight:600">v3</span></div>
+      <div class="brand">Lupify Outreach <span style="font-size:11px;color:var(--accent2);font-weight:600">v4</span></div>
       <div class="date-sub" id="date-label">იტვირთება...</div>
     </div>
     <div class="pill">გაგზავნილი: <b id="sent-count">0</b> / <span id="total-count">0</span></div>
@@ -288,7 +304,10 @@
   </div>
 </div>
 
-<div class="filters" id="filters"></div>
+<div class="filters-wrap" id="filters-wrap">
+  <div class="filters" id="channel-filters"></div>
+  <div class="filters" id="filters"></div>
+</div>
 
 <main>
   <div class="grid" id="list"></div>
@@ -364,28 +383,61 @@
     } catch (e) {}
   }
 
-  // Synchronous iOS-safe copy (works inside Telegram WKWebView tap handlers)
-  function copyTextSync(text) {
+  const inTelegram = Boolean(tg && (tg.initData || (tg.platform && tg.platform !== "unknown")));
+
+  // Synchronous iOS-safe execCommand("copy") using an in-viewport non-readonly element
+  function copyViaExecCommand(text) {
     let ok = false;
+    const prevActive = document.activeElement;
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("aria-hidden", "true");
+    ta.setAttribute("inputmode", "none");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "2px";
+    ta.style.height = "2px";
+    ta.style.padding = "0";
+    ta.style.border = "0";
+    ta.style.opacity = "0.01";
+    ta.style.fontSize = "16px";
+    ta.contentEditable = "true";
+    ta.readOnly = false;
+    document.body.appendChild(ta);
     try {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.top = "-9999px";
-      ta.style.left = "-9999px";
-      ta.style.fontSize = "16px";
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
+      ta.focus({ preventScroll: true });
+      const range = document.createRange();
+      range.selectNodeContents(ta);
+      const sel = window.getSelection();
+      if (sel) {
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
       ta.setSelectionRange(0, text.length);
       ok = document.execCommand("copy");
+      if (sel) sel.removeAllRanges();
+    } catch (e) {
+      ok = false;
+    } finally {
+      ta.blur();
       document.body.removeChild(ta);
-    } catch (e) {}
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).catch(() => {});
+      if (prevActive && typeof prevActive.focus === "function" && prevActive !== document.body) {
+        try { prevActive.focus({ preventScroll: true }); } catch (e) {}
+      }
     }
     return ok;
+  }
+
+  // Trigger both sync execCommand and Clipboard API inside the tap gesture
+  function copyText(text) {
+    const syncOk = copyViaExecCommand(text);
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text)
+        .then(() => true)
+        .catch(() => syncOk);
+    }
+    return Promise.resolve(syncOk);
   }
 
   function openExternal(url) {
@@ -397,22 +449,51 @@
   }
 
   function copyAndOpen(text, url, toastMsg, isMailto) {
-    copyTextSync(text);
+    const copyDone = copyText(text);
     haptic("success");
     showToast(toastMsg || "დაკოპირდა — იხსნება...");
-    setTimeout(() => {
+
+    const doOpen = () => {
       if (isMailto) {
         window.location.href = url;
       } else {
         openExternal(url);
       }
-    }, 120);
+    };
+
+    if (inTelegram) {
+      // Wait for clipboard write (with safety cap) + brief delay so iOS commits pasteboard before leaving Telegram
+      const boundedCopy = Promise.race([copyDone, new Promise((r) => setTimeout(r, 1200))]);
+      const minDelay = new Promise((r) => setTimeout(r, 380));
+      Promise.all([boundedCopy, minDelay]).then(doOpen);
+    } else {
+      // Outside Telegram, open synchronously after sync copy to avoid popup blockers
+      doOpen();
+    }
   }
 
   let todayData = { date: "-", leads: [], threads: [] };
   let waQueues = { dubai: [], kz: [], ge: [] };
   let activeTab = "today";
   let activeFilter = "todo";
+  let activeChannel = "all";
+
+  function hasWA(item) {
+    return Boolean(String(item.whatsapp || "").replace(/[^0-9]/g, ""));
+  }
+
+  function hasIG(item) {
+    return Boolean(String(item.instagram || "").replace(/^@/, "").trim());
+  }
+
+  function matchesBaseFilter(item) {
+    if (activeFilter === "todo" && sent.has(item.id)) return false;
+    if (activeTab === "today") {
+      if (activeFilter === "EN" && item.lang !== "EN") return false;
+      if (activeFilter === "RU" && item.lang !== "RU") return false;
+    }
+    return true;
+  }
 
   function getActiveList() {
     if (activeTab === "today") return todayData.leads || [];
@@ -430,14 +511,16 @@
   }
 
   function renderFilters() {
+    const chHost = document.getElementById("channel-filters");
     const host = document.getElementById("filters");
+    chHost.textContent = "";
     host.textContent = "";
+
     let opts = [];
     if (activeTab === "today") {
       opts = [
         { k: "todo", label: "გასაგზავნი" },
         { k: "all", label: "ყველა" },
-        { k: "WA", label: "💬 WhatsApp" },
         { k: "EN", label: "EN" },
         { k: "RU", label: "RU" },
       ];
@@ -448,6 +531,33 @@
       ];
     }
     if (!opts.some((o) => o.k === activeFilter)) activeFilter = "todo";
+
+    if (activeTab !== "reddit") {
+      chHost.style.display = "flex";
+      const baseItems = getActiveList().filter(matchesBaseFilter);
+      const igCount = baseItems.filter(hasIG).length;
+      const waCount = baseItems.filter(hasWA).length;
+      const chOpts = [
+        { k: "all", label: "ყველა არხი (" + baseItems.length + ")", cls: "" },
+        { k: "IG", label: "📸 Instagram (" + igCount + ")", cls: " fbtn-ig" },
+        { k: "WA", label: "💬 WhatsApp (" + waCount + ")", cls: " fbtn-wa" },
+      ];
+      chOpts.forEach((o) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "fbtn" + o.cls + (activeChannel === o.k ? " is-on" : "");
+        b.textContent = o.label;
+        b.addEventListener("click", () => {
+          haptic("light");
+          activeChannel = o.k;
+          render();
+        });
+        chHost.append(b);
+      });
+    } else {
+      chHost.style.display = "none";
+    }
+
     opts.forEach((o) => {
       const b = document.createElement("button");
       b.type = "button";
@@ -531,7 +641,7 @@
     if (lead.email) {
       const mail = document.createElement("button");
       mail.type = "button";
-      mail.className = "btn btn-mail" + (!lead.instagram ? " btn-full" : "");
+      mail.className = "btn btn-mail btn-full";
       mail.textContent = "✉️ Gmail (" + lead.email + ")";
       mail.addEventListener("click", () => {
         const params = new URLSearchParams({
@@ -545,15 +655,15 @@
       actions.append(mail);
     }
 
-    if (lead.instagram) {
-      const handle = String(lead.instagram).replace(/^@/, "");
+    if (hasIG(lead)) {
+      const handle = String(lead.instagram).replace(/^@/, "").trim();
       const ig = document.createElement("button");
       ig.type = "button";
-      ig.className = "btn btn-ig" + (!lead.email ? " btn-full" : "");
-      ig.textContent = "📸 IG @" + handle;
+      ig.className = "btn btn-ig btn-full";
+      ig.textContent = "📸 IG @" + handle + " (კოპირება + გახსნა)";
       ig.addEventListener("click", () => {
         const url = "https://www.instagram.com/" + handle + "/";
-        copyAndOpen(ta.value, url, "დაკოპირდა — IG-ში ჩასვი Paste!", false);
+        copyAndOpen(ta.value, url, "ტექსტი დაკოპირდა — IG-ში ჩასვი Paste!", false);
       });
       actions.append(ig);
     }
@@ -563,9 +673,10 @@
     cp.className = "btn btn-copy";
     cp.textContent = "📋 დაკოპირება";
     cp.addEventListener("click", () => {
-      copyTextSync(ta.value);
-      haptic("success");
-      showToast("ტექსტი დაკოპირდა!");
+      copyText(ta.value).then((ok) => {
+        haptic("success");
+        showToast(ok ? "ტექსტი დაკოპირდა!" : "ვერ დაკოპირდა — მონიშნე ტექსტი ხელით");
+      });
     });
     actions.append(cp);
 
@@ -619,9 +730,10 @@
     cp.className = "btn btn-copy";
     cp.textContent = "📋 დაკოპირება";
     cp.addEventListener("click", () => {
-      copyTextSync(ta.value);
-      haptic("success");
-      showToast("პასუხი დაკოპირდა!");
+      copyText(ta.value).then((ok) => {
+        haptic("success");
+        showToast(ok ? "პასუხი დაკოპირდა!" : "ვერ დაკოპირდა — მონიშნე ტექსტი ხელით");
+      });
     });
     actions.append(cp);
 
@@ -644,11 +756,10 @@
 
     const raw = getActiveList();
     const filtered = raw.filter((item) => {
-      if (activeFilter === "todo" && sent.has(item.id)) return false;
-      if (activeTab === "today") {
-        if (activeFilter === "EN" && item.lang !== "EN") return false;
-        if (activeFilter === "RU" && item.lang !== "RU") return false;
-        if (activeFilter === "WA" && !String(item.whatsapp || "").replace(/[^0-9]/g, "")) return false;
+      if (!matchesBaseFilter(item)) return false;
+      if (activeTab !== "reddit") {
+        if (activeChannel === "IG" && !hasIG(item)) return false;
+        if (activeChannel === "WA" && !hasWA(item)) return false;
       }
       return true;
     });
@@ -656,7 +767,9 @@
     if (filtered.length === 0) {
       const empty = document.createElement("div");
       empty.className = "empty";
-      empty.textContent = "ყველა მონიშნულია გაგზავნილად 🎉 (ნახე „ყველა“ ფილტრით)";
+      empty.textContent = activeChannel !== "all"
+        ? "ამ ფილტრით ლიდი არ დარჩა 🎉 (შეგიძლია ნახო „ყველა“-ში ან სხვა არხზე)"
+        : "ყველა მონიშნულია გაგზავნილად 🎉 (ნახე „ყველა“ ფილტრით)";
       host.append(empty);
       return;
     }
