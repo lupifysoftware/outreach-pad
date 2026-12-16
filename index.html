@@ -290,7 +290,7 @@
 <div class="sticky-top">
   <div class="header-row">
     <div>
-      <div class="brand">Lupify Outreach <span style="font-size:11px;color:var(--accent2);font-weight:600">v4</span></div>
+      <div class="brand">Lupify Outreach <span id="user-badge" style="font-size:11px;color:var(--accent2);font-weight:600">v5</span></div>
       <div class="date-sub" id="date-label">იტვირთება...</div>
     </div>
     <div class="pill">გაგზავნილი: <b id="sent-count">0</b> / <span id="total-count">0</span></div>
@@ -327,7 +327,17 @@
     } catch (e) {}
   }
 
-  const STORAGE_KEY = "lupify_outreach_sent_v2";
+  const urlParams = new URLSearchParams(window.location.search);
+  const rawUser = String(urlParams.get("user") || "nika").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+  const activeUser = rawUser || "nika";
+  const isDefaultUser = activeUser === "nika";
+  const userLabelMap = { nika: "Nika", natali: "Natali" };
+  const userBadgeEl = document.getElementById("user-badge");
+  if (userBadgeEl) {
+    userBadgeEl.textContent = "· " + (userLabelMap[activeUser] || activeUser);
+  }
+
+  const STORAGE_KEY = isDefaultUser ? "lupify_outreach_sent_v2" : ("lupify_outreach_sent_" + activeUser + "_v2");
   const sent = new Set();
 
   function loadLocalSent() {
@@ -796,15 +806,21 @@
 
   async function boot() {
     const bust = "?v=" + Date.now();
+    const todayFile = isDefaultUser ? "./data/today-data.json" : ("./data/today-data-" + activeUser + ".json");
+    const queuesFile = isDefaultUser ? "./data/wa-queues.json" : ("./data/wa-queues-" + activeUser + ".json");
     try {
       const [tRes, qRes] = await Promise.all([
-        fetch("./data/today-data.json" + bust, { cache: "no-store" }),
-        fetch("./data/wa-queues.json" + bust, { cache: "no-store" }).catch(() => null),
+        fetch(todayFile + bust, { cache: "no-store" }),
+        fetch(queuesFile + bust, { cache: "no-store" }).catch(() => null),
       ]);
       if (tRes && tRes.ok) todayData = await tRes.json();
       if (qRes && qRes.ok) waQueues = await qRes.json();
     } catch (e) {
       document.getElementById("date-label").textContent = "მონაცემების ჩატვირთვის შეცდომა";
+    }
+    const redditTabBtn = document.querySelector('[data-tab="reddit"]');
+    if (redditTabBtn && (!todayData.threads || todayData.threads.length === 0)) {
+      redditTabBtn.style.display = "none";
     }
     render();
   }
