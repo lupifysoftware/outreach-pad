@@ -501,6 +501,7 @@
     if (activeTab === "today") {
       if (activeFilter === "EN" && item.lang !== "EN") return false;
       if (activeFilter === "RU" && item.lang !== "RU") return false;
+      if (activeFilter === "KA" && item.lang !== "KA") return false;
     }
     return true;
   }
@@ -531,9 +532,13 @@
       opts = [
         { k: "todo", label: "გასაგზავნი" },
         { k: "all", label: "ყველა" },
-        { k: "EN", label: "EN" },
-        { k: "RU", label: "RU" },
       ];
+      const langs = Array.from(new Set((todayData.leads || []).map((l) => l.lang).filter(Boolean)));
+      if (langs.length > 1) {
+        ["KA", "EN", "RU"].forEach((code) => {
+          if (langs.includes(code)) opts.push({ k: code, label: code });
+        });
+      }
     } else {
       opts = [
         { k: "todo", label: "გასაგზავნი" },
@@ -822,6 +827,12 @@
     if (redditTabBtn && (!todayData.threads || todayData.threads.length === 0)) {
       redditTabBtn.style.display = "none";
     }
+    ["dubai", "kz", "ge"].forEach((key) => {
+      const btn = document.querySelector('[data-tab="' + key + '"]');
+      if (btn && (!waQueues[key] || waQueues[key].length === 0)) {
+        btn.style.display = "none";
+      }
+    });
     render();
   }
 

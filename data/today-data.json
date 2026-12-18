@@ -58,6 +58,62 @@
       "message": "Hi Insta Laundry Services team! Love the islandwide pickup & delivery, same-day express laundry, and fast WhatsApp support you're running in Singapore.\n\nSharing a free browser tool we made for dry cleaners and laundries — log garments, cyclic tag numbers, ready dates, and \"no guarantee\" notes on delicate fabrics, then print an 80 mm receipt or A5 claim ticket with zero sign-up: https://lupify.io/en/care/tools/claim-ticket\n\nIf you ever want intake defect photos, cyclic garment tags, operator screens, and automated ready-for-pickup SMS in one lightweight platform, Lupify Care (lupify.io/en/care) includes a 14-day free trial with no card and free help importing your price list."
     },
     {
+      "id": "fishmans-cleaners-calgary",
+      "name": "Fishman's Personal Care Cleaners",
+      "location": "Calgary, AB, Canada",
+      "lang": "EN",
+      "vertical": "Dry Cleaning & Laundry",
+      "note": "Calgary dry cleaning, UNLaundry, alterations, and shoe care with city-wide pickup & delivery.",
+      "email": "customercare@fishmans.ca",
+      "whatsapp": "",
+      "instagram": "fishmansyyc",
+      "website": "https://fishmans.ca",
+      "subject": "Free claim ticket & 80mm receipt tool for Fishman's Cleaners",
+      "message": "Hi Fishman's Personal Care Cleaners team! Saw your dry cleaning, laundry, alterations, and city-wide pickup & delivery service across Calgary — great all-around garment care setup.\n\nWe built a free browser-based Claim Ticket & Receipt Generator for dry cleaners and laundries — log garments, cyclic tag numbers, ready dates, and \"no guarantee\" notes on delicate fabrics, then print an 80 mm receipt or A5 slip with zero sign-up: https://lupify.io/en/care/tools/claim-ticket\n\nIf you ever want digital intake defect photos, cyclic garment tags, operator screens, and automatic ready-for-pickup SMS in one system, Lupify Care (lupify.io/en/care) includes a 14-day free trial with no card ($49/mo or $39/mo yearly, unlimited users) and free help importing your price list."
+    },
+    {
+      "id": "city-centre-laundry-manchester",
+      "name": "City Centre Laundry",
+      "location": "Manchester, UK",
+      "lang": "EN",
+      "vertical": "Dry Cleaning & Laundry",
+      "note": "Manchester City Centre dry cleaning, wash & dry, Airbnb/commercial laundry, and same-day express collection & delivery.",
+      "email": "hello@citycentrelaundry.co.uk",
+      "whatsapp": "447720239201",
+      "instagram": "",
+      "website": "https://m1laundry.co.uk",
+      "subject": "Free printable claim ticket tool for City Centre Laundry",
+      "message": "Hi City Centre Laundry team! Came across your dry cleaning, wash & dry, and same-day collection/delivery service around Manchester City Centre — really sharp turnaround.\n\nSharing a free browser tool we built for laundries and dry cleaners — log items, cyclic tag numbers, ready dates, and \"no guarantee\" notes on delicate fabrics, then print an 80 mm thermal receipt or A5 claim ticket with zero sign-up: https://lupify.io/en/care/tools/claim-ticket\n\nWhenever you want digital drop-off defect photos, cyclic garment tags, operator screens, and automatic ready-for-pickup SMS, Lupify Care (lupify.io/en/care) offers a 14-day no-card trial ($49/mo or $39/mo yearly, unlimited staff) and free price-list setup."
+    },
+    {
+      "id": "stomerij-rijnmond-rotterdam",
+      "name": "Stomerij Rijnmond",
+      "location": "Rotterdam, Netherlands",
+      "lang": "EN",
+      "vertical": "Dry Cleaning & Laundry",
+      "note": "Rotterdam garment, wedding dress, and household textile dry cleaning with express turnaround options.",
+      "email": "info@stomerijrijnmond.nl",
+      "whatsapp": "",
+      "instagram": "",
+      "website": "https://stomerijrijnmond.nl",
+      "subject": "Free garment claim ticket generator for Stomerij Rijnmond",
+      "message": "Hi Stomerij Rijnmond team! Saw your garment, wedding dress, and household textile dry cleaning services in Rotterdam — great focus on delicate pieces and fast turnaround.\n\nWe built a free browser-based Claim Ticket & Receipt Generator for dry cleaners — add items, cyclic tag numbers, pickup dates, and \"no guarantee\" notes on delicate fabrics, then print an 80 mm receipt or A5 ticket with no account needed: https://lupify.io/en/care/tools/claim-ticket\n\nIf you ever want digital intake defect photos, cyclic garment tag tracking, press/cleaning operator screens, and automatic ready-for-pickup SMS, Lupify Care (lupify.io/en/care) has a 14-day free trial with no card and unlimited users."
+    },
+    {
+      "id": "diamond-laundry-malta",
+      "name": "Diamond Laundry & Dry Cleaning",
+      "location": "Ħaż-Żabbar, Malta",
+      "lang": "EN",
+      "vertical": "Dry Cleaning & Laundry",
+      "note": "Malta specialist dry cleaning for suits, evening dresses, leather, and suede alongside household laundry with free pickup & delivery.",
+      "email": "info@diamondlaundrymalta.com",
+      "whatsapp": "35679666700",
+      "instagram": "",
+      "website": "https://diamondlaundrymalta.com",
+      "subject": "Free claim ticket & 80mm receipt tool for Diamond Laundry",
+      "message": "Hi Diamond Laundry & Dry Cleaning team! Saw your specialist dry cleaning for suits, evening dresses, leather, and suede across Malta with free pickup & delivery — super clean setup.\n\nSharing a free browser tool we built for dry cleaners and laundries — log garments, cyclic tag numbers, ready dates, and \"no guarantee\" notes on delicate materials, then print an 80 mm receipt or A5 claim ticket with zero sign-up: https://lupify.io/en/care/tools/claim-ticket\n\nIf you ever want intake defect photos, cyclic garment tags, operator screens, and automated ready-for-pickup SMS in one platform, Lupify Care (lupify.io/en/care) includes a 14-day free trial with no card ($49/mo or $39/mo yearly, unlimited users) and free help importing your price list."
+    },
+    {
       "id": "ceramic-pro-elite-chicago",
       "name": "Ceramic Pro Elite Chicago",
       "location": "Chicago, IL, USA",
@@ -84,6 +140,34 @@
       "website": "https://exoticcarcare.ae",
       "subject": "Free drop-off inspection PDF tool for Exotic Car Care",
       "message": "Hey Exotic Car Care team! Great work on full-body PPF, ceramic coatings, and paint correction out of Mussafah in Abu Dhabi.\n\nWe built a free browser-based Vehicle Intake Form for detailing & PPF shops — tap any pre-existing scuffs or stone chips on a car diagram and save a clean 1-page PDF at handover with zero sign-up: https://lupify.io/en/tools/vehicle-intake-form\n\nWhenever you want online booking, drop-off photos & signatures, bay scheduling, job cards, and payout tracking in one lightweight system, Lupify (lupify.io) has a 14-day free trial with no card, unlimited staff logins, and free help importing your price list."
+    },
+    {
+      "id": "gleem-services-leeds",
+      "name": "Gleem Services",
+      "location": "Leeds, UK",
+      "lang": "EN",
+      "vertical": "Detailing / PPF",
+      "note": "Yeadon, Leeds detailing studio offering certified ceramic coatings, PPF installation, and paint correction.",
+      "email": "info@gleemservices.com",
+      "whatsapp": "447983998884",
+      "instagram": "",
+      "website": "https://gleemservices.com",
+      "subject": "Free vehicle intake & damage sheet for Gleem Services",
+      "message": "Hey Gleem Services team! Saw your Wax is Dead ceramic coatings, PPF installs, and paint correction work out of Yeadon in Leeds — super crisp finish.\n\nFor quick walk-around checks at drop-off, we built a free browser-based Vehicle Intake Form where you tap stone chips or scratches on a car diagram and export a 1-page PDF with zero sign-up: https://lupify.io/en/tools/vehicle-intake-form\n\nIf you ever want digital intake photos, client signatures, bay scheduling, PPF warranty logs, and technician payout tracking in one place, Lupify (lupify.io) includes a 14-day free trial with no card ($49/mo or $39/mo yearly, unlimited users)."
+    },
+    {
+      "id": "gk-detailing-singapore",
+      "name": "GK Detailing",
+      "location": "Singapore",
+      "lang": "EN",
+      "vertical": "Detailing / PPF",
+      "note": "Kaki Bukit, Singapore studio installing Magnus Pro PPF, Nanonix ceramic coatings, color PPF wraps, and full detailing.",
+      "email": "info@ace-gk.com",
+      "whatsapp": "6581168316",
+      "instagram": "gk_detailing_singapore",
+      "website": "https://ace-gk.com",
+      "subject": "Free drop-off inspection PDF tool for GK Detailing",
+      "message": "Hi GK Detailing team! Came across your Magnus Pro PPF, Nanonix ceramic coating, and full detailing builds in Singapore — impressive studio lineup.\n\nWe built a free browser tool for detailing & PPF shops where you mark pre-existing rock chips or scuffs on a vehicle diagram and save a clean 1-page intake PDF in seconds (no sign-up needed): https://lupify.io/en/tools/vehicle-intake-form\n\nWhenever you want the full digital workflow — job cards, drop-off photos & signatures, bay scheduling, and payout tracking — Lupify (lupify.io) offers a 14-day free trial with no card, unlimited staff accounts, and free help importing your price list."
     },
     {
       "id": "chiisto-almaty",
@@ -114,6 +198,34 @@
       "message": "Здравствуйте! Посмотрел работу химчистки полного цикла Panda Tīrītava в Риге и Юрмале — очень удобный формат с бесплатным курьером и вниманием к одежде.\n\nДелюсь бесплатным генератором квитанций в браузере: добавляете позиции, номер бирки, дату выдачи и пометку «без гарантии» — сразу формируется чек 80 мм или квитанция А5 без регистрации: https://lupify.io/ru/care/tools/claim-ticket\n\nЕсли захотите вести циклические бирки, фото дефектов при приемке, экраны цеха и автоматические SMS о готовности заказа в одной программе — в Lupify (lupify.io/ru/care) 14 дней бесплатно без привязки карты и без лимита пользователей, поможем загрузить ваш прайс."
     },
     {
+      "id": "pyatnoff-astana",
+      "name": "Пятн.OFF",
+      "location": "Астана, Казахстан",
+      "lang": "RU",
+      "vertical": "Химчистка одежды и прачечная",
+      "note": "Сеть химчисток одежды и домашнего текстиля в Астане с доставкой и выездным обслуживанием.",
+      "email": "pyatn.off2019@mail.ru",
+      "whatsapp": "77750610610",
+      "instagram": "",
+      "website": "https://pyatnoff.kz",
+      "subject": "Бесплатный генератор квитанций для химчистки Пятн.OFF",
+      "message": "Здравствуйте! Посмотрел работу сети химчисток Пятн.OFF в Астане — удобный формат ухода за одеждой и текстилем с доставкой.\n\nСделали бесплатный генератор квитанций прямо в браузере: вносите вещи, номер бирки, срок готовности и отметку «без гарантии» на сложные ткани — сразу печатается чек 80 мм или бланк А5 без регистрации: https://lupify.io/ru/care/tools/claim-ticket\n\nА в полной системе Lupify (lupify.io/ru/care) есть циклические номера бирок, фото дефектов при приемке, экраны цеха и автоматические SMS о готовности — 14 дней бесплатно без карты ($49/мес или $39/мес за год, без лимита сотрудников), поможем перенести прайс."
+    },
+    {
+      "id": "ecodry-bishkek",
+      "name": "Eco Dry",
+      "location": "Бишкек, Кыргызстан",
+      "lang": "RU",
+      "vertical": "Химчистка одежды и прачечная",
+      "note": "Сеть химчисток одежды в Бишкеке с приемными пунктами в ТРЦ «Ала-Арча», ТЦ «Dordoi Plaza» и на ул. Горького 19.",
+      "email": "info@ecodry.kg",
+      "whatsapp": "996997805807",
+      "instagram": "",
+      "website": "https://ecodry.kg",
+      "subject": "Бесплатный генератор квитанций для химчистки Eco Dry",
+      "message": "Здравствуйте! Посмотрел сеть химчисток Eco Dry в Бишкеке — отличный охват с точками в Ала-Арче, Dordoi Plaza и на Горького.\n\nДелюсь бесплатным генератором квитанций в браузере: добавляете позиции, номер бирки, дату выдачи и пометку «без гарантии» — сразу печатается чек 80 мм или квитанция А5 без регистрации: https://lupify.io/ru/care/tools/claim-ticket\n\nЕсли захотите объединить циклические бирки, фото дефектов при приемке, экраны операторов и автоматические SMS о готовности заказа — в Lupify (lupify.io/ru/care) 14 дней бесплатно без карты и без лимита пользователей, поможем загрузить ваш прайс."
+    },
+    {
       "id": "g-style-chisinau",
       "name": "G-Style",
       "location": "Кишинёв, Молдова",
@@ -140,6 +252,34 @@
       "website": "https://carengineering.ae",
       "subject": "",
       "message": "Здравствуйте! Посмотрел проекты вашей русскоязычной студии CarEngineering в Al Quoz — отличный уровень по оклейке PPF, шумоизоляции и детейлингу.\n\nДелюсь бесплатным инструментом прямо в браузере — отмечаете существующие сколы и царапины на схеме кузова и сохраняете чистый PDF акт приемки без регистрации: https://lupify.io/ru/tools/vehicle-intake-form\n\nЕсли решите объединить приемку с фото, подпись клиента, расписание постов, гарантии на пленку и расчет мастеров в одной программе — у Lupify (lupify.io/ru/detailing) есть 14 дней бесплатно без карты и без лимита пользователей."
+    },
+    {
+      "id": "detail-car-lab-almaty",
+      "name": "Detail Car Lab",
+      "location": "Алматы, Казахстан",
+      "lang": "RU",
+      "vertical": "Detailing / PPF",
+      "note": "Детейлинг-центр в Алматы (ул. Алишера Навои, 70/1) с полировкой, защитной пленкой и оценкой по WhatsApp.",
+      "email": "",
+      "whatsapp": "77073305306",
+      "instagram": "",
+      "website": "https://dcl.kz",
+      "subject": "",
+      "message": "Здравствуйте! Посмотрел работу детейлинг-центра Detail Car Lab в Алматы — классный сервис с быстрой оценкой и записью через WhatsApp.\n\nСделали бесплатный инструмент в браузере: за пару кликов отмечаете сколы и царапины на схеме авто и сразу печатаете или сохраняете PDF акт приемки без регистрации: https://lupify.io/ru/tools/vehicle-intake-form\n\nА если захотите вести заказ-наряды, фото до/после, подпись клиента, расписание постов и учет выплат мастерам в одной системе — в Lupify (lupify.io/ru/detailing) 14 дней бесплатно без карты ($49/мес или $39/мес за год, без лимита сотрудников), поможем перенести прайс."
+    },
+    {
+      "id": "detlab-riga",
+      "name": "DETLAB Riga",
+      "location": "Рига, Латвия",
+      "lang": "RU",
+      "vertical": "Detailing / PPF",
+      "note": "Рижская студия с русскоязычным сайтом: установка защитных PPF-пленок, керамика, полировка и восстановление кузова.",
+      "email": "info@detlab.lv",
+      "whatsapp": "37128749119",
+      "instagram": "detlab_riga",
+      "website": "https://detlab.lv",
+      "subject": "Бесплатный акт осмотра авто при приемке для DETLAB Riga",
+      "message": "Здравствуйте! Посмотрел услуги студии DETLAB в Риге — мощный подход к защитной оклейке PPF, керамике, полировке и восстановлению кузова.\n\nДелюсь бесплатным инструментом прямо в браузере — отмечаете существующие сколы и царапины на схеме автомобиля и сохраняете чистый PDF акт приемки без регистрации: https://lupify.io/ru/tools/vehicle-intake-form\n\nЕсли решите объединить приемку с фото, подпись клиента, расписание постов, гарантии на пленку и расчет мастеров в одной программе — у Lupify (lupify.io/ru/detailing) есть 14 дней бесплатно без карты и без лимита пользователей."
     }
   ],
   "threads": [
